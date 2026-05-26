@@ -1,0 +1,128 @@
+<!-- pages/admin/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Hallmark Cafeteria</title>
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-shield-alt"></i>
+            <span>Admin Panel</span>
+        </div>
+        
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="fas fa-chart-pie"></i> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-page="sellers">
+                <i class="fas fa-store"></i> Sellers
+            </a>
+            <a href="#" class="nav-link" data-page="buyers">
+                <i class="fas fa-users"></i> Buyers
+            </a>
+            <a href="#" class="nav-link" data-page="orders">
+                <i class="fas fa-receipt"></i> All Orders
+            </a>
+        </div>
+        
+        <div class="nav-actions">
+            <button class="dark-toggle" onclick="toggleDarkMode()">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Dashboard Overview -->
+        <div class="page active" id="dashboard-page">
+            <h2>System Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-store"></i>
+                    <div class="stat-info">
+                        <h3 id="totalSellers">0</h3>
+                        <p>Total Sellers</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <h3 id="totalBuyers">0</h3>
+                        <p>Total Buyers</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="stat-info">
+                        <h3 id="allOrders">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <div class="stat-info">
+                        <h3 id="allRevenue">$0.00</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sellers Management -->
+        <div class="page" id="sellers-page">
+            <h2>Sellers Management</h2>
+            <div class="table-container">
+                <table id="sellersTable">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Buyers Management -->
+        <div class="page" id="buyers-page">
+            <h2>Buyers Management</h2>
+            <div class="table-container">
+                <table id="buyersTable">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- All Orders -->
+        <div class="page" id="orders-page">
+            <h2>All Orders</h2>
+            <div class="orders-list" id="adminOrdersList">
+                <!-- Orders will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="../../js/admin.js"></script>
+</body>
+</html>
